@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>SmartTchiloca Bot Sistema escolar inteligente— Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "nanoid": "https://esm.sh/nanoid@4.0.0"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header id="headerBar" class="header-bar hidden">
+      <div class="header-left">
+        <div id="headerUserInfo" class="muted header-user"></div>
+      </div>
+      <div class="header-right">
+        <button id="logoutBtnTop" class="secondary" aria-label="Sair do sistema">Sair</button>
+      </div>
+    </header>
+
+    <!-- Pages (each page is separate and only one visible at a time) -->
+    <main id="pages">
+      <!-- Page: Login (only login inputs, nothing else) -->
+      <section id="page-login" class="page">
+        <img id="mainLogo" src="/Screenshot_20260316-211136~2.jpg" alt="Colégio Tchiloca — logo" />
+        <h1 class="welcome">Bem-vindo ao SmartTchiloca Bot</h1>
+
+        <div class="card">
+          <input id="loginId" placeholder="ID / Número" />
+          <input id="loginPwd" placeholder="Senha" type="password" />
+          <div class="row">
+            <button id="loginBtn" class="primary">Entrar</button>
+          </div>
+          <div id="loginMsg" class="muted"></div>
+        </div>
+      </section>
+
+      <!-- Page: Super Admin registration (standalone) -->
+      <section id="page-super-register" class="page hidden" aria-hidden="true">
+        <div class="card">
+          <h2>Criar Super Admin</h2>
+          <div id="registerSuper" class="muted small-block">
+            <input id="superId" placeholder="ID (ex: superadmin)" />
+            <input id="superPwd" placeholder="Senha forte" type="password" />
+            <div class="row">
+              <button id="createSuperBtn" class="primary">Criar Super Admin</button>
+            </div>
+            <div id="superMsg" class="muted"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page: Direção registration (standalone) -->
+      <section id="page-dir-register" class="page hidden">
+        <div class="card">
+          <h2>Cadastrar Direção</h2>
+          <div id="registerDir" class="muted small-block">
+            <input id="dirId" placeholder="ID (ex: diretor)" />
+            <input id="dirPwd" placeholder="Senha" type="password" />
+            <div class="row">
+              <button id="createDirBtn" class="primary">Criar Direção</button>
+            </div>
+            <div id="dirMsg" class="muted"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page: Departments list (buttons) -->
+      <section id="page-departments" class="page hidden">
+        <div class="card">
+          <div class="top-row">
+            <div id="userInfo" class="muted"></div>
+          </div>
+
+          <h2>Departamentos</h2>
+          <div id="deptButtons" class="grid"></div>
+
+          <div class="bottom-row" style="margin-top:12px;text-align:center">
+            <button id="backFromDept" class="secondary">Voltar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page: Department detail (buttons for functions) -->
+      <section id="page-dept-detail" class="page hidden">
+        <div class="card">
+          <div class="top-row">
+            <div id="deptHeader" class="muted"></div>
+          </div>
+
+          <h2 id="deptTitleMain">Departamento</h2>
+          <p id="deptDescText" class="muted"></p>
+
+          <h3>Funções</h3>
+          <div id="funcButtons" class="grid"></div>
+
+          <div class="bottom-row" style="margin-top:12px;text-align:center">
+            <button id="backFromDetail" class="secondary">Voltar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page: Function action (opened when a function button is clicked) -->
+      <section id="page-function" class="page hidden">
+        <div class="card">
+          <div class="top-row">
+            <div id="funcHeader" class="muted"></div>
+          </div>
+
+          <h2 id="funcTitle">Ação</h2>
+          <div id="funcBody">
+            <p id="funcDesc" class="muted"></p>
+            <div style="margin-top:12px">
+              <button id="executeFunc" class="primary">Executar (simulação)</button>
+            </div>
+            <div id="funcMsg" class="muted" style="margin-top:8px"></div>
+          </div>
+
+          <div class="bottom-row" style="margin-top:12px;text-align:center">
+            <button id="backFromFunction" class="secondary">Voltar</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="centered-footer">© Colégio Tchiloca</footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

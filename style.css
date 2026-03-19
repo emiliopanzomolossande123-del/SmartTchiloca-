@@ -1,0 +1,77 @@
+:root{
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --muted: #6b6b6b;
+  --accent: #ff6a00;
+  --danger: #ef4444;
+  --shadow: 0 8px 30px rgba(0,0,0,0.06);
+  --radius:12px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;background:var(--bg);color:#1f2937}
+#app{display:flex;flex-direction:column;min-height:100vh}
+
+
+
+/* pages layout */
+#pages{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.page{width:100%;max-width:760px;padding:8px}
+.card{background:var(--panel);padding:18px;border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;align-items:center}
+
+/* welcome text styling */
+.welcome{font-size:16px;font-weight:700;margin:0;text-align:center}
+
+/* main logo: reduced and centered above the welcome text */
+#mainLogo{
+  width:120px;
+  max-width:30%; /* keeps logo responsive on small screens */
+  height:auto;
+  display:block;
+  margin:0 auto 8px;
+  border-radius:8px;
+}
+
+/* inputs & rows */
+.card input{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)}
+.row{display:flex;gap:8px;width:100%;justify-content:center}
+.row button{min-width:120px}
+.primary{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer}
+.secondary{background:#f1f5f9;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+.danger{background:var(--danger);color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+.muted{color:var(--muted);font-size:13px}
+.small-block{width:100%;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.hidden{display:none}
+
+/* grid for department/function buttons */
+.grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.grid button{padding:12px 14px;border-radius:10px;border:1px solid rgba(0,0,0,0.04);background:#fff;cursor:pointer;min-width:160px;text-align:center}
+
+/* top-row (back / user / logout) */
+.top-row{display:flex;align-items:center;justify-content:space-between;width:100%}
+
+/* header (fixed, always visible when a user exists) */
+.header-bar{
+  position:fixed;
+  top:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 40px);
+  max-width:760px;
+  background:var(--panel);
+  padding:8px 12px;
+  border-radius:10px;
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  z-index:50;
+}
+.header-bar.hidden{display:none}
+.header-user{font-size:13px}
+.header-right button{min-width:84px}
+
+/* footer */
+.centered-footer{padding:12px;text-align:center;color:var(--muted);font-size:13px}
